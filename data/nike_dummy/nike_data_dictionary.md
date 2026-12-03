@@ -23,7 +23,7 @@ khusus untuk use case inventory Authenkixx.
 ## File
 
 - `nike_products_dummy.csv`: 120 produk, 1 baris per produk.
-- `nike_sales_dummy.csv`: 86.400 baris, yaitu 120 produk x 4 kanal
+- `nike_sales_dummy.csv`: 64.800 baris, yaitu 120 produk x 3 kanal
   x 180 hari dummy (2026-01-01 sampai 2026-06-29).
 - `nike_summary_dummy.json`: total yang sudah dihitung dari kedua
   file di atas, untuk pengecekan saja.
@@ -42,7 +42,7 @@ khusus untuk use case inventory Authenkixx.
 | price_dummy_idr | Harga dummy dalam rupiah, kelipatan Rp 1.000 |
 | stock_dummy | Stok dummy saat ini |
 | availability | habis kalau stok 0, menipis kalau stok 1-5, tersedia kalau stok di atas 5 |
-| channels | Label kanal tempat produk ini dijual (dipisah titik koma), dari Instagram, Facebook, Carousell, Shopee. Ini label saja, bukan sinkronisasi otomatis. |
+| channels | Label kanal tempat produk ini dijual (dipisah titik koma), dari Shopee, Tokopedia, Carousell. Ini label saja, bukan sinkronisasi otomatis. |
 | size_range_eu | Rentang ukuran contoh |
 | popularity_dummy | Faktor popularitas dummy yang dipakai generator penjualan, bukan rating asli |
 | data_label | Selalu dummy |
@@ -58,24 +58,24 @@ Rentang harga dummy: Rp 513.000 sampai Rp 3.984.000. Stok dummy:
 |---|---|
 | date_dummy | Tanggal dummy, 2026-01-01 sampai 2026-06-29 |
 | product_id | Merujuk ke nike_products_dummy.csv |
-| channel | Instagram, Facebook, Carousell, atau Shopee (label saja) |
+| channel | Shopee, Tokopedia, atau Carousell (label saja) |
 | units_sold_dummy | Unit dummy terjual hari itu di kanal itu |
 | price_dummy_idr | Harga dummy produk itu (sama sepanjang periode) |
 | revenue_dummy_idr | units_sold_dummy x price_dummy_idr |
 | data_label | Selalu dummy |
 
-Total yang terverifikasi: 86.400 baris, 82.526 unit dummy,
-revenue dummy Rp 186.375.340.000. Angka revenue ini besar karena
+Total yang terverifikasi: 64.800 baris, 62.518 unit dummy,
+revenue dummy Rp 140.430.805.000. Angka revenue ini besar karena
 volume dummy-nya sengaja dibuat banyak untuk keperluan pemodelan
 Data Science, bukan gambaran volume toko asli. Jangan dikutip
 sebagai omzet Authenkixx.
 
-Unit dummy per kategori: Sneakers 37.346, Running 21.849,
-Trail Running 9.824, Sandal dan Clogs 7.082, Basketball 3.489,
-Training 2.936.
+Unit dummy per kategori: Sneakers 28.134, Running 16.447,
+Trail Running 7.170, Sandal dan Clogs 5.466, Basketball 3.015,
+Training 2.286.
 
-Unit dummy per kanal: Instagram 23.254, Facebook 21.288,
-Shopee 20.425, Carousell 17.559.
+Unit dummy per kanal: Shopee 23.196, Tokopedia 21.562,
+Carousell 17.760.
 
 ## Cara pakai dan batasan
 

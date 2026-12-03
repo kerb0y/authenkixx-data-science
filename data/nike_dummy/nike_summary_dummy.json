@@ -11,21 +11,20 @@
     "Basketball": 6,
     "Training": 6
   },
-  "sales_rows": 86400,
+  "sales_rows": 64800,
   "sales_date_range_dummy": [
     "2026-01-01",
     "2026-06-29"
   ],
   "sales_days_dummy": 180,
   "channels": [
-    "Instagram",
-    "Facebook",
-    "Carousell",
-    "Shopee"
+    "Shopee",
+    "Tokopedia",
+    "Carousell"
   ],
-  "total_units_sold_dummy": 82526,
-  "total_revenue_dummy_idr": 186375340000,
-  "out_of_stock_products_dummy": 6,
-  "low_stock_products_dummy": 24,
+  "total_units_sold_dummy": 62518,
+  "total_revenue_dummy_idr": 140430805000,
+  "out_of_stock_products_dummy": 3,
+  "low_stock_products_dummy": 16,
   "note": "All figures are dummy, generated with seed 42. Not Nike official data and not real Authenkixx sales."
 }

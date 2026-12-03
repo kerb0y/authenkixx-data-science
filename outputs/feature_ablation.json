@@ -5,10 +5,10 @@
   "results": {
     "full_features": {
       "name": "Ridge (full_features)",
-      "mae": 3.9856,
-      "rmse": 5.0363,
-      "r2": 0.4928,
-      "n_features": 14,
+      "mae": 3.6317,
+      "rmse": 4.5308,
+      "r2": 0.4323,
+      "n_features": 13,
       "features": [
         "lag1",
         "lag7",
@@ -20,17 +20,16 @@
         "dow",
         "price_dummy_idr",
         "category_code",
-        "share_instagram",
-        "share_facebook",
-        "share_carousell",
-        "share_shopee"
+        "share_shopee",
+        "share_tokopedia",
+        "share_carousell"
       ]
     },
     "lag_only": {
       "name": "Ridge (lag_only)",
-      "mae": 5.3055,
-      "rmse": 6.6144,
-      "r2": 0.1252,
+      "mae": 4.533,
+      "rmse": 5.6285,
+      "r2": 0.124,
       "n_features": 2,
       "features": [
         "lag1",
@@ -38,6 +37,6 @@
       ]
     }
   },
-  "conclusion": "Full features MAE 3.9856 vs lag-only MAE 5.3055 (delta 1.3199). The engineered features (rolling means, std, trend, day-of-week, price, category, channel shares) improve the forecast on this dummy test set.",
+  "conclusion": "Full features MAE 3.6317 vs lag-only MAE 4.533 (delta 0.9013). The engineered features (rolling means, std, trend, day-of-week, price, category, channel shares) improve the forecast on this dummy test set.",
   "limitation": "Dummy data only, one model (Ridge) and one split, so this is a pipeline demo of the ablation method, not a general claim about feature engineering."
 }

@@ -46,7 +46,7 @@ HISTORY_DAYS = 30  # minimum history before the first prediction date
 # i.e. the last ~30 days of dummy sales data.
 TRAIN_END = pd.Timestamp("2026-05-16")
 TEST_START = pd.Timestamp("2026-05-23")
-CHANNELS = ["Instagram", "Facebook", "Carousell", "Shopee"]
+CHANNELS = ["Shopee", "Tokopedia", "Carousell"]
 
 
 def build_daily(sales):
@@ -106,10 +106,9 @@ def feature_rows_at(dates, piv, chan_piv, prod_idx, cat_code, t_pos):
                 "dow": int(t.day_of_week),
                 "price_dummy_idr": float(p["price_dummy_idr"]),
                 "category_code": cat_code[p["category"]],
-                "share_instagram": float(chan_share["Instagram"].get(pid, 0) or 0),
-                "share_facebook": float(chan_share["Facebook"].get(pid, 0) or 0),
-                "share_carousell": float(chan_share["Carousell"].get(pid, 0) or 0),
                 "share_shopee": float(chan_share["Shopee"].get(pid, 0) or 0),
+                "share_tokopedia": float(chan_share["Tokopedia"].get(pid, 0) or 0),
+                "share_carousell": float(chan_share["Carousell"].get(pid, 0) or 0),
             }
         )
     return rows
@@ -144,7 +143,7 @@ def build_samples(daily, prod):
 FEATURES = [
     "lag1", "lag7", "mean7", "mean14", "mean30", "std7", "trend7",
     "dow", "price_dummy_idr", "category_code",
-    "share_instagram", "share_facebook", "share_carousell", "share_shopee",
+    "share_shopee", "share_tokopedia", "share_carousell",
 ]
 
 
@@ -243,7 +242,7 @@ def main():
         f"on lowest test MAE ({selected['mae']} vs naive {naive_mae}). "
         f"The old classification baseline (LogisticRegression, low_stock at "
         f"product level) is a different task and is not directly comparable: "
-        f"it scored accuracy 0.7500 and macro F1 0.4286, which is equal to "
+        f"it scored accuracy 0.8333 and macro F1 0.4545, which is equal to "
         f"guessing that no product is low on stock."
     )
     result = {

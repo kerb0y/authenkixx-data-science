@@ -13,7 +13,7 @@ Use-case core that must stay true in the final version:
 - Centralized inventory for multichannel sales, one master record
   (product name, price, stock quantity, availability).
 - Main user is the shop owner only.
-- Instagram, Facebook, Carousell, and Shopee appear only as manual
+- Shopee, Tokopedia, and Carousell appear only as manual
   channel labels. There is no automatic two-way sync to those platforms.
 - No orders, payments, shipping, promotions, or customer data.
 
@@ -53,9 +53,9 @@ result.
   table shown in the Streamlit dashboard. Honest scope: this
   fulfils the checklist item as a pipeline demo on dummy data only.
   The old classification baseline is unchanged in meaning:
-  accuracy 0.7500 equals guessing that no product is low on stock,
-  macro F1 0.4286. The best forecast model (Ridge, test MAE 3.9856)
-  beats the naive baseline (test MAE 5.0616) but only modestly,
+  accuracy 0.8333 equals guessing that no product is low on stock,
+  macro F1 0.4545. The best forecast model (HistGradientBoosting, test MAE 3.625)
+  beats the naive baseline (test MAE 4.5142) but only modestly,
   because the dummy series is noisy and stock was generated
   independently of sales. Neither model is a production restock
   recommendation; both must be retrained and re-compared on
@@ -102,9 +102,9 @@ result.
 - D7 pelabelan/transformasi/feature engineering: terpenuhi (lag1, lag7, mean7/14/30, std7, trend7, day-of-week, harga, kategori).
 - D8 data dictionary: terpenuhi (`data/data_dictionary.md`).
 - D9 train/test tanpa leakage: terpenuhi (stratified untuk baseline; time-based split untuk forecast, fitur hanya dari histori).
-- D10 classification/regression/forecasting: terpenuhi (baseline klasifikasi + forecast Ridge + 3 model + naive baseline). Kekurangan yang ditemukan saat audit 3 Des 2026: baseline klasifikasi TIDAK bisa diperbaiki, karena ketiga fiturnya tidak punya sinyal soal stok menipis (korelasi -0.03/0.06/0.03; stok dummy dibuat independen dari penjualan). Percobaan di split yang sama (LogReg class_weight=balanced, RandomForest) tidak memperbaiki secara jujur. Model dibiarkan apa adanya dan keterbatasannya ditulis lengkap di `baseline_model.json` dan README bagian baseline; sinyal stok menipis yang dipakai prototipe adalah aturan stok <= 5 di forecast dan dashboard, bukan classifier ini.
+- D10 classification/regression/forecasting: terpenuhi (baseline klasifikasi + forecast Ridge + 3 model + naive baseline). Kekurangan yang ditemukan saat audit 3 Des 2026: baseline klasifikasi TIDAK bisa diperbaiki, karena ketiga fiturnya tidak punya sinyal soal stok menipis (korelasi 0.13/0.06/0.17; stok dummy dibuat independen dari penjualan). Percobaan di split yang sama (LogReg class_weight=balanced macro F1 0.4667, RandomForest 0.5819) tidak cukup untuk disebut perbaikan yang jujur di test set sekecil ini (24 baris, 4 positif). Model dibiarkan apa adanya dan keterbatasannya ditulis lengkap di `baseline_model.json` dan README bagian baseline; sinyal stok menipis yang dipakai prototipe adalah aturan stok <= 5 di forecast dan dashboard, bukan classifier ini.
 - Perbaikan 3 Des 2026 (audit kekurangan): `API_CONTRACT.md` di ketiga repo sudah beda isinya (salinan DS masih menulis forecast "belum di-wire" ke insights, padahal sudah ter-wire sejak Phase 2). Disatukan ke satu versi yang sama persis di ketiga repo. File `.dockerignore` juga ditambahkan (sebelumnya tidak ada; build context Docker ikut mengirim .venv dan file tes).
-- D11 evaluasi pengaruh feature engineering: terpenuhi 3 Des 2026 (dibangun Musa, karena Ade memutuskan paket tugas tim tidak dipakai dan semua dikerjakan Musa). Ablasi di `analysis/feature_ablation.py`: Ridge yang sama, fitur lengkap (14 fitur) MAE 3.9856 vs hanya lag (lag1, lag7) MAE 5.3055, selisih 1.3199; hasil di `outputs/feature_ablation.json`. Batasan: satu model dan satu split, data dummy.
+- D11 evaluasi pengaruh feature engineering: terpenuhi 3 Des 2026 (dibangun Musa, karena Ade memutuskan paket tugas tim tidak dipakai dan semua dikerjakan Musa). Ablasi di `analysis/feature_ablation.py`: Ridge yang sama, fitur lengkap (13 fitur) MAE 3.6317 vs hanya lag (lag1, lag7) MAE 4.533, selisih 0.9013; hasil di `outputs/feature_ablation.json`. Batasan: satu model dan satu split, data dummy.
 - D12 uji data tak terlihat: terpenuhi.
 - D13 bandingkan model + keterbatasan: terpenuhi (`forecast_model.json` dan `baseline_model.json` mencantumkan limitation).
 - D14 prediksi terintegrasi ke aplikasi web: terpenuhi (tabel forecast di frontend lewat insights).

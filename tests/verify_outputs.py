@@ -35,8 +35,8 @@ def main():
 
     base = load("baseline_model.json")
     check(base["data_label"] == "dummy", "baseline data_label is dummy")
-    check(base["accuracy"] == 0.75, f"baseline accuracy is 0.75 (got {base['accuracy']})")
-    check(base["macro_f1"] == 0.4286, f"baseline macro F1 is 0.4286 (got {base['macro_f1']})")
+    check(base["accuracy"] == 0.8333, f"baseline accuracy is 0.8333 (got {base['accuracy']})")
+    check(base["macro_f1"] == 0.4545, f"baseline macro F1 is 0.4545 (got {base['macro_f1']})")
     check(base["train_rows"] == 96 and base["test_rows"] == 24, "baseline train/test rows 96/24")
 
     fc = load("forecast_model.json")

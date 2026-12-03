@@ -9,7 +9,7 @@ must be labelled dummy wherever it is shown.
 
 Output:
   data/nike_dummy/nike_products_dummy.csv   (120 products)
-  data/nike_dummy/nike_sales_dummy.csv      (120 products x 4 channels
+  data/nike_dummy/nike_sales_dummy.csv      (120 products x 3 channels
                                              x 180 dummy days)
   data/nike_dummy/nike_summary_dummy.json   (totals, for checking only)
 
@@ -28,7 +28,7 @@ BASE = Path(__file__).resolve().parent.parent
 OUT = BASE / "data" / "nike_dummy"
 OUT.mkdir(parents=True, exist_ok=True)
 
-CHANNELS = ["Instagram", "Facebook", "Carousell", "Shopee"]
+CHANNELS = ["Shopee", "Tokopedia", "Carousell"]
 COLOURWAYS = [
     "Putih/Hitam", "Hitam/Putih", "Hitam", "Putih", "Merah/Hitam",
     "Biru Navy", "Abu-abu", "Cokelat", "Krem", "Hijau Army",
@@ -74,7 +74,7 @@ CATEGORIES = {
 }
 
 GENDERS = ["Pria", "Wanita", "Unisex"]
-CHANNEL_WEIGHTS = {"Instagram": 1.15, "Facebook": 1.05, "Shopee": 1.00, "Carousell": 0.80}
+CHANNEL_WEIGHTS = {"Shopee": 1.15, "Tokopedia": 1.05, "Carousell": 0.80}
 
 
 def main():
@@ -93,7 +93,7 @@ def main():
                 weights=[4, 3, 3, 4, 4, 5, 12, 16, 16, 14, 10, 6, 3],
             )[0]
             availability = "habis" if stock == 0 else ("menipis" if stock <= 5 else "tersedia")
-            n_channels = rng.choice([2, 2, 3, 3, 4])
+            n_channels = rng.choice([2, 2, 3, 3])
             channels = rng.sample(CHANNELS, n_channels)
             products.append({
                 "product_id": f"NK-DUMMY-{pid:03d}",
