@@ -93,5 +93,5 @@ Shopee 20.425, Carousell 17.559.
   120 produk Nike dummy yang sama), bukan stok atau harga asli.
 - Tidak ada data customer, pesanan, pembayaran, atau pengiriman
   di dataset ini, sesuai scope use case.
-- Kalau nanti ada data asli dari pemilik (Ade), dataset dummy ini
+- Kalau nanti ada data asli dari pemilik, dataset dummy ini
   diganti dan semua total dihitung ulang, bukan ditambal.

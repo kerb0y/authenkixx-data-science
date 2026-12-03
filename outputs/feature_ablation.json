@@ -1,0 +1,43 @@
+{
+  "data_label": "dummy",
+  "task": "Ridge forecast ablation: full engineered features vs lag-only",
+  "split": "Same time-based split as forecast_model.py: train up to 2026-05-16, test from 2026-05-23.",
+  "results": {
+    "full_features": {
+      "name": "Ridge (full_features)",
+      "mae": 3.9856,
+      "rmse": 5.0363,
+      "r2": 0.4928,
+      "n_features": 14,
+      "features": [
+        "lag1",
+        "lag7",
+        "mean7",
+        "mean14",
+        "mean30",
+        "std7",
+        "trend7",
+        "dow",
+        "price_dummy_idr",
+        "category_code",
+        "share_instagram",
+        "share_facebook",
+        "share_carousell",
+        "share_shopee"
+      ]
+    },
+    "lag_only": {
+      "name": "Ridge (lag_only)",
+      "mae": 5.3055,
+      "rmse": 6.6144,
+      "r2": 0.1252,
+      "n_features": 2,
+      "features": [
+        "lag1",
+        "lag7"
+      ]
+    }
+  },
+  "conclusion": "Full features MAE 3.9856 vs lag-only MAE 5.3055 (delta 1.3199). The engineered features (rolling means, std, trend, day-of-week, price, category, channel shares) improve the forecast on this dummy test set.",
+  "limitation": "Dummy data only, one model (Ridge) and one split, so this is a pipeline demo of the ablation method, not a general claim about feature engineering."
+}

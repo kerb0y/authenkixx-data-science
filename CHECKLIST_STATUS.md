@@ -1,6 +1,6 @@
 # Disclaimer and Checklist Status - Phase 1 (not final)
 
-By Ade Bintang. Team A26-CS200, Asah 2026 capstone, UMKM Authenkixx.
+By kerb0y. Team A26-CS200, Asah 2026 capstone, UMKM Authenkixx.
 
 ## Final target
 
@@ -44,6 +44,22 @@ result.
   train/test split with no leakage for the baseline model, interactive
   Streamlit dashboard with filters and file upload, outputs provided
   in a form other teams can consume.
+- Data Science: regression/forecasting model plus multi-model
+  comparison (2 Desember 2026, verified by running
+  `analysis/forecast_model.py` on the Nike dummy dataset):
+  7-day unit forecast per product with a time-based split, 3 learned
+  models plus 1 naive baseline compared on the same test set with
+  MAE/RMSE/R2, results in `outputs/forecast_model.json`, forecast
+  table shown in the Streamlit dashboard. Honest scope: this
+  fulfils the checklist item as a pipeline demo on dummy data only.
+  The old classification baseline is unchanged in meaning:
+  accuracy 0.7500 equals guessing that no product is low on stock,
+  macro F1 0.4286. The best forecast model (Ridge, test MAE 3.9856)
+  beats the naive baseline (test MAE 5.0616) but only modestly,
+  because the dummy series is noisy and stock was generated
+  independently of sales. Neither model is a production restock
+  recommendation; both must be retrained and re-compared on
+  owner-decided real data.
 
 ### Partial in Phase 1
 
@@ -53,12 +69,12 @@ result.
 - Gen AI history is stored in a JSON file, not a database.
 - Data Science outputs are served as JSON through /api/v1/insights,
   but the Streamlit dashboard itself is not yet embedded in the
-  Full-Stack web app.
+  Full-Stack web app. (The dashboard now shows the 7-day forecast
+  from `outputs/forecast_model.json`; the new forecast file itself
+  is not yet wired into `/api/v1/insights`, that wiring is still
+  open for the Full-Stack repo.)
 - The Gen AI intent model is trained on dummy intent examples, not
   yet on data supplied by the Data Science team in the checklist sense.
-- Data Science has one baseline classification model only; a
-  regression/forecasting model and a multi-model comparison for Data
-  Science are not yet built.
 - The generative AI code path exists but is disabled without an API
   key, so no proprietary generative call has been demonstrated yet.
 
@@ -74,6 +90,24 @@ result.
   classification model, and Telegram/WhatsApp integration.
 - Replacement of dummy data with owner-decided data, and retraining
   plus re-comparison of models on that larger data.
+
+## Side Quest (dinilai 3 Des 2026 dari Checklist Tech Stack yang dikirim Ade)
+
+- D1 dashboard Streamlit interaktif: terpenuhi (`dashboard/app.py`).
+- D2 indikator bisnis + filter: terpenuhi (metric total unit/revenue, multiselect channel/produk, bar chart).
+- D3 update data lewat unggahan: terpenuhi (`st.file_uploader`).
+- D4 data primer: terpenuhi sebagai dummy berlabel (data primer UMKM tidak tersedia; dummy sesuai karakteristik, dilabeli contoh).
+- D5 dasbor terintegrasi ke aplikasi web: terpenuhi lewat `GET /api/v1/insights` (bagian Dashboard Data Science + tabel forecast 7 hari tampil di frontend); aplikasi Streamlit sendiri tidak di-embed di aplikasi web.
+- D6 kebutuhan data disepakati dengan Gen AI: terpenuhi (katalog Nike dummy yang sama, 120 produk).
+- D7 pelabelan/transformasi/feature engineering: terpenuhi (lag1, lag7, mean7/14/30, std7, trend7, day-of-week, harga, kategori).
+- D8 data dictionary: terpenuhi (`data/data_dictionary.md`).
+- D9 train/test tanpa leakage: terpenuhi (stratified untuk baseline; time-based split untuk forecast, fitur hanya dari histori).
+- D10 classification/regression/forecasting: terpenuhi (baseline klasifikasi + forecast Ridge + 3 model + naive baseline). Kekurangan yang ditemukan saat audit 3 Des 2026: baseline klasifikasi TIDAK bisa diperbaiki, karena ketiga fiturnya tidak punya sinyal soal stok menipis (korelasi -0.03/0.06/0.03; stok dummy dibuat independen dari penjualan). Percobaan di split yang sama (LogReg class_weight=balanced, RandomForest) tidak memperbaiki secara jujur. Model dibiarkan apa adanya dan keterbatasannya ditulis lengkap di `baseline_model.json` dan README bagian baseline; sinyal stok menipis yang dipakai prototipe adalah aturan stok <= 5 di forecast dan dashboard, bukan classifier ini.
+- Perbaikan 3 Des 2026 (audit kekurangan): `API_CONTRACT.md` di ketiga repo sudah beda isinya (salinan DS masih menulis forecast "belum di-wire" ke insights, padahal sudah ter-wire sejak Phase 2). Disatukan ke satu versi yang sama persis di ketiga repo. File `.dockerignore` juga ditambahkan (sebelumnya tidak ada; build context Docker ikut mengirim .venv dan file tes).
+- D11 evaluasi pengaruh feature engineering: terpenuhi 3 Des 2026 (dibangun Musa, karena Ade memutuskan paket tugas tim tidak dipakai dan semua dikerjakan Musa). Ablasi di `analysis/feature_ablation.py`: Ridge yang sama, fitur lengkap (14 fitur) MAE 3.9856 vs hanya lag (lag1, lag7) MAE 5.3055, selisih 1.3199; hasil di `outputs/feature_ablation.json`. Batasan: satu model dan satu split, data dummy.
+- D12 uji data tak terlihat: terpenuhi.
+- D13 bandingkan model + keterbatasan: terpenuhi (`forecast_model.json` dan `baseline_model.json` mencantumkan limitation).
+- D14 prediksi terintegrasi ke aplikasi web: terpenuhi (tabel forecast di frontend lewat insights).
 
 ## Data warning
 

@@ -14,10 +14,17 @@ an archive only and is no longer read here. Low-stock counts come
 from the products file (stock_dummy <= 5, product level), not from
 sales rows, because the Nike sales file has no stock column.
 """
+import json
 import os
 
 import pandas as pd
 import streamlit as st
+
+FORECAST_JSON = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "outputs",
+    "forecast_model.json",
+)
 
 DATA_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -119,3 +126,57 @@ st.line_chart(daily)
 
 st.subheader("Filtered data (dummy)")
 st.dataframe(filtered.head(100))
+
+# --- 7-day forecast (dummy) from outputs/forecast_model.json ---
+st.divider()
+st.header("Forecast 7 hari ke depan (dummy)")
+st.warning(
+    "Forecast ini dihitung dari data DUMMY saja, bukan saran restock "
+    "produksi. Lihat limitation di bawah sebelum memakai angkanya."
+)
+if not os.path.exists(FORECAST_JSON):
+    st.info(
+        "File outputs/forecast_model.json belum ada. Jalankan "
+        "`python analysis/forecast_model.py` untuk membuatnya."
+    )
+else:
+    with open(FORECAST_JSON, encoding="utf-8") as f:
+        fc = json.load(f)
+    st.subheader("Perbandingan model (test set berbasis waktu, dummy)")
+    st.dataframe(pd.DataFrame(fc["models"])[["name", "mae", "rmse", "r2", "notes"]])
+    st.caption(
+        f"Model terpilih: {fc['selected_model']} (MAE test terendah). "
+        f"Split: {fc['split']}"
+    )
+    st.caption(fc["baseline_comparison"])
+
+    fc_df = pd.DataFrame(fc["forecast"])
+    only_low = st.checkbox("Tampilkan hanya produk stok menipis (dummy)", value=False)
+    show_df = fc_df[fc_df["low_stock_flag"]] if only_low else fc_df
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Produk diforecast (dummy)", len(fc_df))
+    col2.metric("Produk stok menipis (dummy)", int(fc_df["low_stock_flag"].sum()))
+    col3.metric(
+        "Total forecast unit 7 hari (dummy)",
+        int(fc_df["forecast_units_next_7d"].sum()),
+    )
+    st.subheader("Tabel forecast per produk (dummy)")
+    st.dataframe(
+        show_df[
+            [
+                "product_id",
+                "product_name",
+                "forecast_units_next_7d",
+                "recent_30d_units",
+                "stock_dummy",
+                "low_stock_flag",
+            ]
+        ],
+        width="stretch",
+    )
+    st.caption(
+        "low_stock_flag = stok dummy saat ini <= 5. "
+        "forecast_units_next_7d = prediksi unit terjual 7 hari ke depan "
+        "dari model terpilih, dihitung dari riwayat penjualan dummy saja."
+    )
+    st.info(f"Limitation: {fc['limitation']}")
